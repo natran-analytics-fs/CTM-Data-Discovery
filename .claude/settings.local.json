@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "Bash(curl -sS -m 15 -o /dev/null -w \"%{http_code}\\\\n\" \"https://api.github.com\")",
+      "Bash(curl -sS -m 15 \"https://api.github.com/search/repositories?q=ctm+calltracking\")",
+      "Bash(curl -sS -m 20 \"https://api.github.com/users/calltracking/repos?per_page=100\")",
+      "Bash(curl -sS -m 20 -I -L \"https://postman.calltrackingmetrics.com/\")",
+      "Bash(curl -sS -m 20 -L \"https://postman.calltrackingmetrics.com/\")",
+      "Bash(grep -oiE '\\(documenter\\\\.[a-z.]*postman[a-z.]*/view/[0-9]+/[a-zA-Z0-9_-]+|collection[A-Za-z]*[\": ]+[a-f0-9-]{8,}|[0-9]{6,}-[a-f0-9-]{20,}\\)')",
+      "Bash(python3 -c ' *)",
+      "Bash(curl -sS -m 25 -o /tmp/pm_full.json -w \"code=%{http_code} size=%{size_download}\\\\n\" \"https://www.postman.com/_api/collection/3917255-ae3e0dcf-973f-42aa-a1ed-7aa80a35ff97?populate=true\")",
+      "Read(//tmp/**)",
+      "Bash(python3 -m py_compile wipe_list.py)",
+      "Bash(python3 wipe_list.py --help)",
+      "Bash(env -u CTM_ACCESS_KEY -u CTM_SECRET_KEY python3 wipe_list.py CLSxxxx)",
+      "Bash(echo \"exit code: $?\")",
+      "Bash(chmod +x \"Wipe CTM Contacts.command\" wipe_list.py)",
+      "Bash(bash -n \"Wipe CTM Contacts.command\")",
+      "Bash(grep -rnoE '[A-Za-z0-9]{32,}' Docs/)",
+      "Bash(chmod 600 secrets.env)",
+      "Bash(python3 wipe_list.py --show-lists)",
+      "Bash(python3 wipe_list.py \"CLS96B439815AF3EDF3AD9A3E9BFCFDF662DB153FFD97B2FED8624DE5AD53FBF247\" --dry-run)",
+      "Bash(rm -f backups/contacts_CLS96B439815AF3EDF3AD9A3E9BFCFDF662DB153FFD97B2FED8624DE5AD53FBF247_*.json)",
+      "Bash(time python3 wipe_list.py \"CLS96B439815AF3EDF3AD9A3E9BFCFDF662B4AE2C3D9E023E6188DF42B9423E9CC9\" --dry-run)",
+      "Bash(ls backups/)"
+    ]
+  }
+}

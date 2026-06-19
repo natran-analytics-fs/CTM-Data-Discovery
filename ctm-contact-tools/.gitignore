@@ -1,0 +1,11 @@
+# Never commit secrets or backups
+secrets.env
+.env
+secret.md
+credentials
+backups/
+
+# Python / macOS noise
+__pycache__/
+*.pyc
+.DS_Store
